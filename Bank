@@ -1,1 +1,84 @@
-System.out.println("Welcome to the Bank!");
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package bankingsystem;
+
+import java.util.Scanner;
+
+/**
+ *
+ * @author User
+ */
+public class BankingSystem {
+static Scanner scanner= new Scanner(System.in);
+static double balance=2200.50;
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        // TODO code application logic here
+        int option;
+        boolean isRunning= true;
+        while(isRunning){
+         System.out.println("\tWelcome to ZAZA BANK");
+        System.out.println("How can we help you?");
+        System.out.println("1.Check balance");
+        System.out.println("2.Withdraw");
+        System.out.println("3.Deposit");
+        System.out.println("4.Exit\n");
+        System.out.print("Option: ");
+        option = scanner.nextInt();
+        
+        switch(option){
+            case 1 -> checkBalance();
+            case 2 -> balance-=withdraw();
+            case 3 -> balance+=deposit();
+            case 4 -> isRunning = false;
+            default -> System.out.print("Invalid input\n Please input between 1-4\n\n");
+            
+            
+        }   
+            
+        }
+        System.out.println("Thanks for banking with us");
+            System.out.println("Please come again");
+            scanner.close();
+    }
+    static void checkBalance(){
+        System.out.println("Your current balance is " + balance);
+        System.out.println("\n");
+    }
+    
+    static double withdraw(){
+        System.out.print("Input sum to withdraw: ");
+        double sum= scanner.nextDouble();
+        if(sum>balance){
+            System.out.println("Insufficient funds");
+            System.out.println("Only have " + balance + " available\n");
+            return 0;
+        }
+        else if(sum<0){
+            System.out.println("Can't withdraw 0 or negative");
+            System.out.println("Please input valid sum to withdraw\n");
+            return 0;
+        }
+        else{
+            System.out.println("Withdrawing " + sum + "....\n"); 
+        }
+        return sum;
+    }
+    
+    static double deposit(){
+        System.out.print("Input deposit amount: ");
+        double amount = scanner.nextDouble();
+        if(amount<= 0){
+            System.out.println("Can't deposit 0 or negative");
+            System.out.println("Please input valid amount to deposit");
+            return 0;
+        }
+        System.out.println("Depositing " + amount + "....\n");
+        return amount;
+    }
+    
+}
